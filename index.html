@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EOMS - HR Management Module</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1>Enterprise Operations Management System</h1>
+            <div class="user-info">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40&h=40&fit=crop&crop=face" alt="Admin">
+                <span>Admin</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="module-title">
+                <h2><i class="fas fa-users-cog"></i> HR Management Module</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#employee-list" class="nav-item" data-section="employee-list">
+                    <i class="fas fa-users"></i>
+                    <span>Employee List</span>
+                </a>
+                <a href="#employee-profile" class="nav-item" data-section="employee-profile">
+                    <i class="fas fa-user"></i>
+                    <span>Employee Profile</span>
+                </a>
+                <a href="#attendance" class="nav-item" data-section="attendance">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#leave-requests" class="nav-item" data-section="leave-requests">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Leave Requests</span>
+                </a>
+                <a href="#leave-approval" class="nav-item" data-section="leave-approval">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Leave Approval</span>
+                </a>
+                <a href="#payroll" class="nav-item" data-section="payroll">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Payroll</span>
+                </a>
+                <a href="#salary-slips" class="nav-item" data-section="salary-slips">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Salary Slips</span>
+                </a>
+                <a href="#departments" class="nav-item" data-section="departments">
+                    <i class="fas fa-building"></i>
+                    <span>Departments</span>
+                </a>
+                <a href="#job-positions" class="nav-item" data-section="job-positions">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Job Positions</span>
+                </a>
+                <a href="#recruitment" class="nav-item" data-section="recruitment">
+                    <i class="fas fa-handshake"></i>
+                    <span>Recruitment</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h3>HR Dashboard</h3>
+                    <div class="current-date" id="currentDate"></div>
+                </div>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Employees</h4>
+                            <span class="stat-number" id="totalEmployees">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Present Today</h4>
+                            <span class="stat-number" id="presentToday">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Pending Leave</h4>
+                            <span class="stat-number" id="pendingLeave">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Payroll Due</h4>
+                            <span class="stat-number" id="payrollDue">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Recent Employees</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="recent-list" id="recentEmployees">
+                                <!-- Recent employees will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Pending Approvals</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="approval-list" id="pendingApprovals">
+                                <!-- Pending approvals will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Employee List Section -->
+            <section id="employee-list" class="section">
+                <div class="section-header">
+                    <h3>Employee List</h3>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="employeeSearch" placeholder="Search employees...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openEmployeeModal()">
+                            <i class="fas fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Employee</th>
+                                <th>Position</th>
+                                <th>Department</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTable">
+                            <!-- Employees will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Employee Profile Section -->
+            <section id="employee-profile" class="section">
+                <div class="section-header">
+                    <h3>Employee Profile</h3>
+                    <button class="btn btn-secondary" onclick="switchSection('employee-list')">
+                        <i class="fas fa-arrow-left"></i> Back to List
+                    </button>
+                </div>
+                <div class="profile-container" id="employeeProfileContainer">
+                    <!-- Profile will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Attendance Dashboard Section -->
+            <section id="attendance" class="section">
+                <div class="section-header">
+                    <h3>Attendance Dashboard</h3>
+                    <div class="header-actions">
+                        <input type="date" id="attendanceDate" class="form-control">
+                        <button class="btn btn-primary" onclick="loadAttendance()">
+                            <i class="fas fa-sync"></i> Load
+                        </button>
+                        <button class="btn btn-success" onclick="saveAttendance()">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon present">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-number" id="presentCount">0</span>
+                            <span class="summary-label">Present</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon absent">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-number" id="absentCount">0</span>
+                            <span class="summary-label">Absent</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon late">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-number" id="lateCount">0</span>
+                            <span class="summary-label">Late</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon leave">
+                            <i class="fas fa-calendar-minus"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-number" id="leaveCount">0</span>
+                            <span class="summary-label">On Leave</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Mark</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <!-- Attendance data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Leave Requests Section -->
+            <section id="leave-requests" class="section">
+                <div class="section-header">
+                    <h3>Leave Requests</h3>
+                    <button class="btn btn-primary" onclick="openLeaveModal()">
+                        <i class="fas fa-plus"></i> Apply Leave
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>From Date</th>
+                                <th>To Date</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveRequestsTable">
+                            <!-- Leave requests will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Leave Approval Section -->
+            <section id="leave-approval" class="section">
+                <div class="section-header">
+                    <h3>Leave Approval</h3>
+                    <div class="header-actions">
+                        <select id="leaveFilter" class="form-control" onchange="filterLeaves()">
+                            <option value="all">All Leaves</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>Dates</th>
+                                <th>Duration</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveApprovalTable">
+                            <!-- Leave approval data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Payroll Dashboard Section -->
+            <section id="payroll" class="section">
+                <div class="section-header">
+                    <h3>Payroll Dashboard</h3>
+                    <div class="header-actions">
+                        <select id="payrollMonth" class="form-control">
+                            <option value="2024-03">March 2024</option>
+                            <option value="2024-02">February 2024</option>
+                            <option value="2024-01">January 2024</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="calculatePayroll()">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payroll-summary">
+                    <div class="summary-card large">
+                        <h4>Total Payroll</h4>
+                        <span class="summary-number" id="totalPayroll">₹0</span>
+                        <span class="summary-label">for Selected Month</span>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Employees</h4>
+                        <span class="summary-number" id="payrollEmployees">0</span>
+                        <span class="summary-label">To be Paid</span>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Salary</h4>
+                        <span class="summary-number" id="averageSalary">₹0</span>
+                        <span class="summary-label">Per Employee</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Basic Salary</th>
+                                <th>Allowances</th>
+                                <th>Deductions</th>
+                                <th>Net Salary</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payrollTable">
+                            <!-- Payroll data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Salary Slips Section -->
+            <section id="salary-slips" class="section">
+                <div class="section-header">
+                    <h3>Salary Slips Generator</h3>
+                    <button class="btn btn-success" onclick="generateAllSlips()">
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                </div>
+
+                <div class="filters-row">
+                    <div class="form-group">
+                        <label>Select Month</label>
+                        <input type="month" id="slipMonth" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select id="slipDepartment" class="form-control">
+                            <option value="all">All Departments</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateSlips()">
+                        <i class="fas fa-file-pdf"></i> Generate Slips
+                    </button>
+                </div>
+
+                <div class="slips-list" id="slipsList">
+                    <!-- Salary slips will be listed here -->
+                </div>
+            </section>
+
+            <!-- Department Dashboard Section -->
+            <section id="departments" class="section">
+                <div class="section-header">
+                    <h3>Department Dashboard</h3>
+                    <button class="btn btn-primary" onclick="openDepartmentModal()">
+                        <i class="fas fa-plus"></i> Add Department
+                    </button>
+                </div>
+
+                <div class="departments-grid" id="departmentsGrid">
+                    <!-- Departments will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Job Positions Section -->
+            <section id="job-positions" class="section">
+                <div class="section-header">
+                    <h3>Job Positions</h3>
+                    <button class="btn btn-primary" onclick="openPositionModal()">
+                        <i class="fas fa-plus"></i> Add Position
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Position ID</th>
+                                <th>Title</th>
+                                <th>Department</th>
+                                <th>Vacancies</th>
+                                <th>Salary Range</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positionsTable">
+                            <!-- Job positions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Recruitment Pipeline Section -->
+            <section id="recruitment" class="section">
+                <div class="section-header">
+                    <h3>Recruitment Pipeline</h3>
+                    <button class="btn btn-primary" onclick="openCandidateModal()">
+                        <i class="fas fa-plus"></i> Add Candidate
+                    </button>
+                </div>
+
+                <div class="pipeline-container">
+                    <div class="pipeline-stage" data-stage="applied">
+                        <div class="stage-header">
+                            <h4>Applied</h4>
+                            <span class="stage-count">0</span>
+                        </div>
+                        <div class="candidate-list" id="stage-applied"></div>
+                    </div>
+                    <div class="pipeline-stage" data-stage="screening">
+                        <div class="stage-header">
+                            <h4>Screening</h4>
+                            <span class="stage-count">0</span>
+                        </div>
+                        <div class="candidate-list" id="stage-screening"></div>
+                    </div>
+                    <div class="pipeline-stage" data-stage="interview">
+                        <div class="stage-header">
+                            <h4>Interview</h4>
+                            <span class="stage-count">0</span>
+                        </div>
+                        <div class="candidate-list" id="stage-interview"></div>
+                    </div>
+                    <div class="pipeline-stage" data-stage="offer">
+                        <div class="stage-header">
+                            <h4>Offer</h4>
+                            <span class="stage-count">0</span>
+                        </div>
+                        <div class="candidate-list" id="stage-offer"></div>
+                    </div>
+                    <div class="pipeline-stage" data-stage="hired">
+                        <div class="stage-header">
+                            <h4>Hired</h4>
+                            <span class="stage-count">0</span>
+                        </div>
+                        <div class="candidate-list" id="stage-hired"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="employeeModalTitle">Add Employee</h3>
+                <button class="close" onclick="closeModal('employeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="empName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="empEmail" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="empPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Position</label>
+                            <select id="empPosition" class="form-control" required>
+                                <option value="">Select Position</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                                <option value="Senior Developer">Senior Developer</option>
+                                <option value="HR Manager">HR Manager</option>
+                                <option value="Accountant">Accountant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select id="empDepartment" class="form-control" required>
+                                <option value="">Select Department</option>
+                                <option value="IT">IT</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Salary</label>
+                            <input type="number" id="empSalary" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="empAddress" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('employeeModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveEmployee()">Save Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leave Modal -->
+    <div id="leaveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Apply for Leave</h3>
+                <button class="close" onclick="closeModal('leaveModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="leaveForm">
+                    <div class="form-group">
+                        <label>Employee</label>
+                        <select id="leaveEmployee" class="form-control" required>
+                            <option value="">Select Employee</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Leave Type</label>
+                        <select id="leaveType" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="Sick Leave">Sick Leave</option>
+                            <option value="Annual Leave">Annual Leave</option>
+                            <option value="Emergency Leave">Emergency Leave</option>
+                            <option value="Maternity Leave">Maternity Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From Date</label>
+                            <input type="date" id="leaveFrom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>To Date</label>
+                            <input type="date" id="leaveTo" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason</label>
+                        <textarea id="leaveReason" class="form-control" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('leaveModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveLeave()">Submit Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Modal -->
+    <div id="departmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Department</h3>
+                <button class="close" onclick="closeModal('departmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="departmentForm">
+                    <div class="form-group">
+                        <label>Department Name</label>
+                        <input type="text" id="deptName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Manager</label>
+                        <select id="deptManager" class="form-control" required>
+                            <option value="">Select Manager</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="deptDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('departmentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveDepartment()">Save Department</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Position Modal -->
+    <div id="positionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Job Position</h3>
+                <button class="close" onclick="closeModal('positionModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="positionForm">
+                    <div class="form-group">
+                        <label>Position Title</label>
+                        <input type="text" id="positionTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select id="positionDepartment" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Min Salary</label>
+                            <input type="number" id="positionMinSalary" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Salary</label>
+                            <input type="number" id="positionMaxSalary" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Vacancies</label>
+                        <input type="number" id="positionVacancies" class="form-control" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('positionModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="savePosition()">Save Position</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidate Modal -->
+    <div id="candidateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Candidate</h3>
+                <button class="close" onclick="closeModal('candidateModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="candidateForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="candidateName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="candidateEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="candidatePhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Position</label>
+                        <select id="candidatePosition" class="form-control" required>
+                            <option value="">Select Position</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="HR Manager">HR Manager</option>
+                            <option value="Accountant">Accountant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Experience</label>
+                        <input type="text" id="candidateExperience" class="form-control" placeholder="e.g., 3 years">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('candidateModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveCandidate()">Add Candidate</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
